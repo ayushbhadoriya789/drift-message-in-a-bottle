@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#073b4c">
+<title>Drift — a message in a bottle</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+:root{--ink:#153b45;--sea:#073b4c;--foam:#eaf5f1;--sand:#f2e8d6;--gold:#c69b62}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:'DM Sans',sans-serif;background:linear-gradient(180deg,#d7e9e5 0%,#a8d1ce 40%,#397f89 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background:radial-gradient(ellipse at 20% 15%,#fff 0,transparent 35%),radial-gradient(ellipse at 80% 70%,#fff 0,transparent 28%)}
+.shell{position:relative;max-width:1050px;margin:auto;padding:26px 22px 56px;min-height:100vh;display:flex;flex-direction:column}
+nav{display:flex;justify-content:space-between;align-items:center;letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:#174b55}
+.brand{font-weight:600;display:flex;align-items:center;gap:10px}.brand-mark{width:28px;height:28px;border:1px solid #477b7d;border-radius:50%;display:grid;place-items:center;font-size:15px}
+.nav-note{opacity:.75;letter-spacing:.12em}
+main{flex:1;display:grid;place-items:center;padding:42px 0}
+.panel{width:min(100%,660px);text-align:center}
+.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#32666b;margin:0 0 16px}
+h1{font:500 clamp(42px,8vw,76px)/1.03 'Playfair Display',serif;letter-spacing:-.035em;margin:0;color:#103d49}
+.sub{font:italic 18px 'Playfair Display',serif;color:#37676a;margin:18px auto 30px;max-width:430px}
+.card{background:rgba(247,249,241,.83);border:1px solid rgba(255,255,255,.75);border-radius:5px;padding:28px;text-align:left;box-shadow:0 22px 60px #164c4b20;backdrop-filter:blur(12px)}
+label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:#537579;margin:0 0 9px}
+input,textarea{width:100%;border:0;border-bottom:1px solid #b8c9c3;background:transparent;padding:11px 2px 13px;color:#183f47;font:15px 'DM Sans',sans-serif;outline:none;border-radius:0}
+input:focus,textarea:focus{border-color:#548b8b}textarea{min-height:145px;resize:vertical;line-height:1.65}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:22px}
+.message-field{margin-bottom:24px}
+button{border:0;cursor:pointer;font:600 11px 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:16px 23px;transition:.25s}
+.primary{background:#164d58;color:#fff;width:100%;box-shadow:0 8px 20px #164d5830}.primary:hover{background:#0d3d48;transform:translateY(-2px)}
+.footnote{text-align:center;font-size:11px;color:#477074;margin:17px 0 0}
+.stage{height:290px;position:relative;display:grid;place-items:center;margin:5px auto 10px;max-width:490px;overflow:hidden}
+.wave{position:absolute;left:-10%;right:-10%;height:80px;border-radius:50%;background:#fff2;bottom:28px;filter:blur(2px);animation:wave 6s ease-in-out infinite alternate}
+.wave.two{bottom:7px;opacity:.5;animation-delay:-3s}
+@keyframes wave{to{transform:translateX(35px) scaleY(.75)}}
+.bottle{position:relative;width:190px;height:104px;transform:rotate(-12deg);filter:drop-shadow(0 20px 14px #123e4b42);animation:float 4s ease-in-out infinite;cursor:pointer}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-12deg)}50%{transform:translateY(-15px) rotate(-8deg)}}
+.bottle-body{position:absolute;left:28px;top:16px;width:148px;height:76px;border:3px solid #e5f7f1;border-radius:45% 22% 22% 45%;background:linear-gradient(145deg,#ffffff9c,#9ed5d17a 55%,#397b8066);box-shadow:inset 8px 0 12px #fff7,inset -9px -6px 14px #24626a30}
+.bottle-neck{position:absolute;left:7px;top:37px;width:36px;height:34px;border:3px solid #e5f7f1;border-right:0;border-radius:9px 0 0 9px;background:#a5d8d477}
+.cork{position:absolute;left:0;top:39px;width:16px;height:29px;border-radius:4px;background:repeating-linear-gradient(90deg,#a87542,#c69b62 4px,#a87542 7px);z-index:2}
+.paper{position:absolute;left:72px;top:38px;width:69px;height:31px;background:#f3e6c9;border-radius:2px;transform:rotate(5deg);box-shadow:0 2px 4px #2345}
+.bottle-hint{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#2c6268;margin-top:12px}
+.letter{background:#f5eddb;border:1px solid #d8c9a9;padding:clamp(25px,6vw,48px);box-shadow:0 20px 60px #103e4b30;text-align:left;position:relative}
+.letter:before{content:"";position:absolute;inset:9px;border:1px solid #d9c9a8;pointer-events:none}
+.letter h2{font:500 31px 'Playfair Display',serif;margin:0 0 20px}.letter p{font:17px/1.85 'Playfair Display',serif;white-space:pre-wrap;margin:0}.signature{font:italic 18px 'Playfair Display',serif;text-align:right;margin-top:28px}
+.actions{display:flex;gap:10px;margin-top:18px}.secondary{background:#ffffff80;color:#164d58;border:1px solid #ffffffa6;flex:1}
+.hidden{display:none!important}.error{color:#a13d35;font-size:12px;margin:12px 0 0}
+footer{text-align:center;font:italic 13px 'Playfair Display',serif;color:#32646a;padding-top:10px}
+@media(max-width:560px){.shell{padding:20px 16px 34px}.fields{grid-template-columns:1fr;gap:15px}.card{padding:22px}.stage{height:245px}.nav-note{font-size:9px}}
+</style>
+</head>
+<body><div class="shell">
+<nav><div class="brand"><span class="brand-mark">≈</span> DRIFT</div><div class="nav-note">Words travel. Hearts arrive.</div></nav>
+<main>
+<section class="panel" id="compose">
+<p class="eyebrow">A little something, carried by the sea</p>
+<h1>Send a message<br><em>adrift.</em></h1>
+<p class="sub">Write what you wish to say. Let the ocean carry it to someone who matters.</p>
+<div class="card">
+<div class="fields"><div><label for="to">To</label><input id="to" maxlength="50" placeholder="Someone special"></div><div><label for="from">From</label><input id="from" maxlength="50" placeholder="Your name"></div></div>
+<div class="message-field"><label for="message">Your message</label><textarea id="message" maxlength="3000" placeholder="If this bottle found its way to you…"></textarea></div>
+<button class="primary" id="make">Seal it in a bottle&nbsp; ↗</button>
+<p class="error hidden" id="err">Write a message first, so the bottle has something to carry.</p>
+</div><p class="footnote">No account. No fuss. Just a message worth finding.</p>
+</section>
+<section class="panel hidden" id="created">
+<p class="eyebrow">Your words are ready to travel</p><h1>Cast it <em>away.</em></h1>
+<div class="stage"><div class="wave"></div><div class="wave two"></div><div class="bottle"><div class="cork"></div><div class="bottle-neck"></div><div class="bottle-body"></div><div class="paper"></div></div></div>
+<p class="sub">Your message is sealed. Send this link to the person you have in mind.</p>
+<div class="card"><label>Your bottle's private link</label><input id="share" readonly><button class="primary" id="copy" style="margin-top:18px">Copy link&nbsp; ↗</button><p class="footnote" id="copied"></p></div>
+<div class="actions"><button class="secondary" id="again">Create another</button></div>
+</section>
+<section class="panel hidden" id="receive">
+<p class="eyebrow" id="recipient">A message has crossed the water for you</p><h1>Something found<br><em>its way to you.</em></h1>
+<div class="stage" id="openStage"><div class="wave"></div><div class="wave two"></div><div class="bottle" id="openBottle" role="button" tabindex="0" aria-label="Open the bottle"><div class="cork"></div><div class="bottle-neck"></div><div class="bottle-body"></div><div class="paper"></div></div></div>
+<p class="bottle-hint" id="hint">Tap the bottle to discover your message</p>
+<div class="letter hidden" id="letter"><h2 id="letterTitle">A note for you</h2><p id="letterBody"></p><div class="signature" id="signature"></div></div>
+<div class="actions"><button class="secondary" id="sendOne">Send a bottle of your own</button></div>
+</section>
+</main><footer>Somewhere between here and the horizon.</footer></div>
+<script>
+const $=id=>document.getElementById(id);
+function encode(obj){const bytes=new TextEncoder().encode(JSON.stringify(obj));let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function decode(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const bin=atob(s);const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(bytes))}
+function show(id){['compose','created','receive'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
+function reset(){history.replaceState(null,'',location.pathname+location.search);$('to').value='';$('from').value='';$('message').value='';show('compose')}
+function make(){const message=$('message').value.trim();if(!message){$('err').classList.remove('hidden');return} $('err').classList.add('hidden');const data={to:$('to').value.trim(),from:$('from').value.trim(),message};const url=location.origin+location.pathname+'#bottle='+encode(data);$('share').value=url;show('created')}
+$('make').addEventListener('click',make);$('again').addEventListener('click',reset);$('sendOne').addEventListener('click',reset);
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('share').value);$('copied').textContent='Link copied — ready to send.'}catch(e){$('share').select();document.execCommand('copy');$('copied').textContent='Link copied — ready to send.'}});
+function openBottle(){const b=decode(location.hash.split('bottle=')[1]);$('recipient').textContent=b.to?'A message has crossed the water for '+b.to:'A message has crossed the water for you';$('openStage').classList.add('hidden');$('hint').classList.add('hidden');$('letterTitle').textContent=b.to?'For '+b.to:'A note for you';$('letterBody').textContent=b.message;$('signature').textContent=b.from?'— '+b.from:'';$('letter').classList.remove('hidden')}
+const hash=location.hash;if(hash.startsWith('#bottle=')){try{const b=decode(hash.slice(8));if(!b||typeof b.message!=='string'||!b.message)throw 0;show('receive');$('openBottle').addEventListener('click',openBottle);$('openBottle').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openBottle()}})}catch(e){show('compose')}}else show('compose');
+</script></body></html>
